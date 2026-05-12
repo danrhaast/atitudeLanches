@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atitude Lanches | Sabor que Define</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-yellow: #facc15;
+            --brand-red: #e11d48;
+        }
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Syne', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #999999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .marquee-content {
+            display: flex;
+            width: fit-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-500">
+        <div class="font-display text-2xl font-extrabold tracking-tighter">
+            ATITUDE<span class="text-yellow-400">.</span>LANCHES
+        </div>
+        <nav class="hidden md:flex gap-10 text-xs font-semibold uppercase tracking-[0.2em] opacity-70">
+            <a href="#home" class="hover:text-yellow-400 transition">Início</a>
+            <a href="#menu" class="hover:text-yellow-400 transition">O Cardápio</a>
+            <a href="#sobre" class="hover:text-yellow-400 transition">Nossa Vibe</a>
+            <a href="#contato" class="hover:text-yellow-400 transition">Contato</a>
+        </nav>
+        <a href="https://wa.me/5548991275997" class="bg-yellow-400 hover:bg-yellow-500 text-black px-6 py-2.5 rounded-full text-xs font-bold transition-all uppercase tracking-wider">
+            Pedir Agora
+        </a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=2071&auto=format&fit=crop" 
+                 alt="Gourmet Burger Background" 
+                 class="w-full h-full object-cover scale-110 opacity-40" id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/50 to-[#050505]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl">
+            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl mb-6 leading-[0.85] tracking-tighter" id="hero-title">
+                LANCHES<br><span class="text-gradient">SEM IGUAIS.</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-60 font-light tracking-wide" id="hero-sub">
+                Hambúrgueres, Xis e Tábuas preparadas com a atitude que o seu paladar merece. Ambiente feito para a sua família.
+            </p>
+            <div id="hero-cta">
+                <a href="#menu" class="btn-pulse bg-white text-black px-12 py-5 rounded-full font-bold text-sm uppercase tracking-[0.2em] hover:bg-yellow-400 transition-colors">
+                    Explorar Cardápio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHORITY MARQUEE -->
+    <div class="py-12 bg-white/5 border-y border-white/10 overflow-hidden select-none">
+        <div class="marquee-content whitespace-nowrap">
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">HAMBÚRGUER ARTESANAL</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">XIS GAÚCHO</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">TÁBUAS DE CARNE</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">TORRES DE BATATA</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">AMBIENTE FAMÍLIA</span>
+            <!-- Duplicate for infinite effect -->
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">HAMBÚRGUER ARTESANAL</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">XIS GAÚCHO</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">TÁBUAS DE CARNE</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">TORRES DE BATATA</span>
+            <span class="text-3xl md:text-5xl font-display opacity-20 mx-8 tracking-tighter">AMBIENTE FAMÍLIA</span>
+        </div>
+    </div>
+
+    <!-- DIFERENCIAIS (BENTO GRID) -->
+    <section id="menu" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="mb-20 space-y-4">
+            <h2 class="font-display text-4xl md:text-6xl tracking-tighter reveal">POR QUE A<br><span class="text-yellow-400">ATITUDE</span> É DIFERENTE?</h2>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Item 1: O Xis -->
+            <div class="md:col-span-2 md:row-span-2 glass rounded-[2.5rem] p-10 flex flex-col justify-end relative overflow-hidden group reveal">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" alt="Xis Burger" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700">
+                <div class="relative z-10">
+                    <h3 class="font-display text-3xl mb-2">O Xis Lendário</h3>
+                    <p class="opacity-60 text-sm max-w-xs">O verdadeiro sabor gaúcho prensado com perfeição e recheio generoso.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Ambiente -->
+            <div class="md:col-span-2 glass rounded-[2.5rem] p-10 flex flex-col justify-between relative overflow-hidden group reveal">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="Restaurant Interior" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-700">
+                <div class="relative z-10">
+                    <h3 class="font-display text-2xl mb-2">Espaço Família</h3>
+                    <p class="opacity-60 text-sm">Ambiente acolhedor projetado para momentos inesquecíveis.</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Torres -->
+            <div class="glass rounded-[2.5rem] p-10 flex flex-col justify-between reveal">
+                <div class="text-yellow-400 mb-4">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M11 2L6 7h3v10H6l5 5 5-5h-3V7h3l-5-5z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl mb-1">Torre de Sabor</h3>
+                    <p class="opacity-50 text-xs">Nossas famosas torres de batata e petiscos.</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Localização -->
+            <div class="glass rounded-[2.5rem] p-10 flex flex-col justify-between bg-yellow-400 text-black reveal">
+                <div class="mb-4">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl mb-1">Fácil Acesso</h3>
+                    <p class="font-semibold text-xs opacity-70">Sempre perto de você para matar sua fome.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE / PRODUTO -->
+    <section id="sobre" class="py-32 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <span class="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 block">Experiência Gastronômica</span>
+                <h2 class="font-display text-5xl md:text-6xl mb-8 tracking-tighter leading-none">O SEGREDO ESTÁ NA <span class="italic font-light">ATITUDE.</span></h2>
+                <p class="text-lg opacity-60 mb-10 leading-relaxed font-light">
+                    Não vendemos apenas lanches; entregamos o resultado de uma seleção rigorosa de ingredientes e um processo artesanal que garante suculência em cada mordida. Das nossas tábuas fartas ao hambúrguer perfeitamente grelhado, cada detalhe é pensado para quem não abre mão de qualidade.
+                </p>
+                <div class="flex items-center gap-6">
+                    <div class="h-[1px] w-12 bg-white/20"></div>
+                    <span class="text-sm font-semibold opacity-40 uppercase tracking-widest">Sabor Extremamente Gostoso</span>
+                </div>
+            </div>
+            <div class="relative group reveal">
+                <div class="absolute -inset-4 bg-yellow-400/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+                <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Burger Detail" 
+                     class="relative z-10 rounded-[3rem] shadow-2xl grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-[2rem] reveal">
+                    <div class="flex text-yellow-400 mb-6 italic">★★★★★</div>
+                    <p class="text-lg opacity-80 mb-8 font-light">"O melhor Xis da região. O ambiente é super tranquilo para levar as crianças, e o atendimento é nota dez."</p>
+                    <span class="font-bold text-xs uppercase tracking-widest opacity-40">— Ricardo Silveira</span>
+                </div>
+                <div class="glass p-10 rounded-[2rem] border-t-yellow-400/30 border-t-4 reveal">
+                    <div class="flex text-yellow-400 mb-6 italic">★★★★★</div>
+                    <p class="text-lg opacity-80 mb-8 font-light">"As tábuas são enormes e a carne sempre no ponto. Vale cada centavo pela qualidade e pelo sabor."</p>
+                    <span class="font-bold text-xs uppercase tracking-widest opacity-40">— Ana Paula Borges</span>
+                </div>
+                <div class="glass p-10 rounded-[2rem] reveal">
+                    <div class="flex text-yellow-400 mb-6 italic">★★★★★</div>
+                    <p class="text-lg opacity-80 mb-8 font-light">"Ambiente limpo, comida quente e rápida. Virei cliente fiel depois de provar o hambúrguer artesanal."</p>
+                    <span class="font-bold text-xs uppercase tracking-widest opacity-40">— Marcos Mendes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato" class="py-20 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-16">
+            <div class="max-w-md">
+                <div class="font-display text-3xl font-extrabold tracking-tighter mb-6">
+                    ATITUDE<span class="text-yellow-400">.</span>LANCHES
+                </div>
+                <p class="opacity-40 text-sm mb-8 leading-relaxed">
+                    Elevando o conceito de lancheria com ingredientes premium e um ambiente focado no bem-estar da sua família.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/atitude.lanches/" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <h4 class="font-display text-lg tracking-tight uppercase">Localização</h4>
+                    <p class="text-sm opacity-40 leading-relaxed">
+                        Balneário Gaivota - SC<br>
+                        Avenida Beira Mar<br>
+                        Fácil Acesso - Centro
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-display text-lg tracking-tight uppercase">Horários</h4>
+                    <p class="text-sm opacity-40 leading-relaxed">
+                        Terça a Domingo<br>
+                        18:30 às 23:45<br>
+                        Entrega e Presencial
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] opacity-30">
+            <p>&copy; 2026 ATITUDE LANCHES. TODOS OS DIREITOS RESERVADOS.</p>
+            <p>DESIGN & EXPERIENCE</p>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        const heroTl = gsap.timeline({ defaults: { ease: "power4.out" }});
+        
+        heroTl.from("#hero-img", { scale: 1.5, duration: 2 })
+              .from("#hero-title", { y: 100, opacity: 0, duration: 1.2 }, "-=1.5")
+              .from("#hero-sub", { y: 50, opacity: 0, duration: 1 }, "-=1")
+              .from("#hero-cta", { y: 30, opacity: 0, duration: 1 }, "-=0.8");
+
+        // Scroll Reveal
+        gsap.utils.toArray(".reveal").forEach((elem) => {
+            gsap.from(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+        });
+
+        // Sticky Header Blur
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'bg-[#050505]/80');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('py-2', 'bg-[#050505]/80');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
